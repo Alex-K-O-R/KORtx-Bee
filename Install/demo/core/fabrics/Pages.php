@@ -9,6 +9,8 @@ class Pages extends PageFinder {
     const user_list = '/participants/';
     const user_info = '/participant/*/';
     const user_control = '/admin/participants/';
+    const system_setup = '/admin/setup/';
+    const system_setup_entities = '/admin/setup/entities/*/';
 
     const personal_cabinet = '/my_space/';
     const personal_edit = '/my_space/edit/';

@@ -490,6 +490,36 @@ class WebUIApplication extends Application {
                 break;
 
 
+            case Pages::system_setup:
+                $this->Profiler->Start();
+
+                if(!($this->getUserInfo() && $this->getUserInfo()->getIsAdmin())) {
+                    $this->RedirectTo('404');
+                }
+
+                $this->Page()->Properties()->setProps(
+                    $this->Translater(array('RU'=>'Системные настройки', 'EN'=>'System setup'))
+                );
+                $this->Page()->UseTheme($this->ThemeSelector())->Display('/admin_panel/index.php');
+                $this->Profiler->Stop();
+                break;
+
+
+            case Pages::system_setup_entities:
+                $this->Profiler->Start();
+
+                if(!($this->getUserInfo() && $this->getUserInfo()->getIsAdmin())) {
+                    $this->RedirectTo('404');
+                }
+
+                $this->Page()->Properties()->setProps(
+                    $this->Translater(array('RU'=>'Сущности', 'EN'=>'Entities'))
+                );
+
+                $this->Page()->UseTheme($this->ThemeSelector())->Display('/admin_panel/index.php');
+                $this->Profiler->Stop();
+                break;
+
 
             case Pages::db_client:
                 if($this->getUserInfo() && $this->getUserInfo()->getIsAdmin()) {

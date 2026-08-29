@@ -23,17 +23,22 @@ class Registered {
             $name, WebUIApplication::domain.Pages::getDynamic(Pages::user_list), ($App->Page()->getPageMask()==Pages::user_list) || ($App->Page()->getPageMask()==Pages::user_info)
         );
 
-        if($App->getUserInfo() && $App->getUserInfo()->getIsAdmin()){
-            $name = array('RU'=>'Управление пользователями', 'EN'=>'User control');
+/*        if($App->getUserInfo() && $App->getUserInfo()->getIsAdmin()){
+            $name = array('RU'=>'Панель управления', 'EN'=>'Control panel');
             $arr[] = new MenuRecModel(
-                $name, WebUIApplication::domain.Pages::getDynamic(Pages::user_control), ($App->Page()->getPageMask()==Pages::user_control), null
+                $name, WebUIApplication::domain.Pages::getDynamic(Pages::system_setup)
+                , in_array(
+                    $App->Page()->getPageMask()
+                    , [Pages::user_control, Pages::system_setup, Pages::system_setup_entities]
+                )
+                , null
             );
 
             $name = array('RU'=>'Доступ к БД', 'EN'=>'Database access');
             $arr[] = new MenuRecModel(
                 $name, WebUIApplication::domain.Pages::getDynamic(Pages::db_client), ($App->Page()->getPageMask()==Pages::db_client), null
             );
-        }
+        }*/
 
         $name = array('RU'=>'Главная', 'EN'=>'Main page');
         $arr[] = new MenuRecModel(
