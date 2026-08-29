@@ -1,0 +1,43 @@
+.static .outset > .nav__tr {
+    padding: 0 0 5px 0;
+    width: 100%;
+}
+
+.static .outset > .nav__tr .tab-menu {
+    padding: 0;
+    margin: 0;
+    text-align: center
+}
+
+.static .outset > .nav__tr .tab-menu li {
+    font-family: MyriadPro-Regular, sans-serif;
+    padding: 0 7px;
+    display: inline-block;
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 41.67px;
+    margin-bottom: 4px;
+    margin-top: 4px;
+}
+
+.static .outset > .nav__tr .tab-menu li::after {
+    content: "|";
+    padding-left: 15px
+}
+
+.static .outset > .nav__tr .tab-menu li:last-child::after {
+    content: "";
+    padding-left: 15px
+}
+
+.static .outset > .nav__tr .tab-menu li a {
+    color: #6b6363;
+}
+
+.static .outset > .nav__tr .tab-menu li a:hover {
+    text-decoration: none
+}
+
+.static .outset > .nav__tr .tab-menu li.active a {
+    color: #6fb78b !important; /*#6ab085 !important*/
+}

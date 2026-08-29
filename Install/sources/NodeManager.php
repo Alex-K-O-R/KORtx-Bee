@@ -45,6 +45,8 @@ class NodeManager
                         $isOn = preg_match('/(\$IS_ENABLED)[ ]*=[ ]*([A-Za-z]+);/m', file_get_contents($possibleNode), $isOnCheck);
                         if (!$isOn || $isOn && mb_strtolower($isOnCheck[2] ?? '') === 'true') {
                             $freshConfigImg['discovered'][] = $diskNode;
+                            $lastChangeDt = filemtime($possibleNode);
+                            $freshConfigImg['last_build'] = intval($freshConfigImg['last_build']) < $lastChangeDt ? $lastChangeDt : $freshConfigImg['last_build'];
                         }
                     }
                 }
@@ -52,7 +54,7 @@ class NodeManager
         );
 
         self::loadConfig();
-        if (empty(self::$CONFIG_NODES['last_build']) || $freshConfigImg['discovered'] != self::$CONFIG_NODES['discovered']) {
+        if (intval(self::$CONFIG_NODES['last_build']) < $freshConfigImg['last_build'] || $freshConfigImg['discovered'] != self::$CONFIG_NODES['discovered']) {
             self::scanFiles($freshConfigImg);
             $freshConfigImg['last_build'] = time();
             self::$CONFIG_NODES = $freshConfigImg;
@@ -77,7 +79,7 @@ class NodeManager
         $results = array();
         if ($handle = opendir($dir)) {
             while (false !== ($filename = readdir($handle))) {
-                 if (fnmatch($globType, $filename, FNM_NOESCAPE))
+                if (fnmatch($globType, $filename, FNM_NOESCAPE))
                     $results[] = $dir.DIRECTORY_SEPARATOR.$filename;
             }
         }
@@ -87,12 +89,11 @@ class NodeManager
     }
 
     /**
-     * @param array $configImg
+     * @param array $files
      * @return int|string|null
      */
-    private static function getMaxChangesDateOfFiles(array $configImg)
+    private static function getMaxChangesDateOfFiles(array $files)
     {
-        $files = array_merge($configImg['php'], $configImg['js'], $configImg['css']);
         $files = array_combine($files, array_map("filemtime", $files));
         arsort($files);
 

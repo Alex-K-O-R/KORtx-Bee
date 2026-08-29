@@ -61,7 +61,7 @@ class Theme {
         $nodesCss = NodeManager::getCss();
 
         foreach ($nodesCss as &$css) {
-            $tmp .= $this->getScriptString($css);
+            $tmp .= $this->getCssString($css);
         }
 
         return $tmp;
