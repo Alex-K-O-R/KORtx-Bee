@@ -34,13 +34,13 @@ class KCAPTCHA{
             'alphabet' => '0123456789abcdefghijklmnopqrstuvwxyz',
             'allowed_symbols' => '23456789abcdegikpqsvxyz',
             'fonts_dir' => __DIR__.'/fonts',
-            'length' => array(4, 5),
+            'length' => array(5, 6),
             'width' => 160,
             'height' => 80,
             'fluctuation_amplitude' => 8,
 
-            'white_noise_density' => 1/6,
-            'black_noise_density' => 1/30,
+            'white_noise_density' => 1/3,
+            'black_noise_density' => 1/20,
             'no_spaces' => true,
 
             'foreground_color' => array(array(0, 80), array(0, 80), array(0, 80)),
@@ -150,7 +150,7 @@ class KCAPTCHA{
                                         break;
 
                                     for($px = min($left, $config['width'] - 1); $px > $left-200 && $px >= 0; $px -= 1){
-                                        $color = imagecolorat($img, $px, $py) & 0xff;
+                                        $color = imagecolorat($img, (int) $px, (int) $py) & 0xff;
                                         if($color + $opacity < 170){ // 170 - threshold
                                             if($shift > $left - $px){
                                                 $shift = $left-$px;
@@ -169,7 +169,7 @@ class KCAPTCHA{
                 } else {
                     $shift = 1;
                 }
-                imagecopy($img, $font, $x - $shift, $y, $m['start'], 1, $m['end'] - $m['start'], $fontfile_height);
+                imagecopy($img, $font, intval($x - $shift), intval($y), intval($m['start']), 1, intval($m['end'] - $m['start']), $fontfile_height);
                 $x += $m['end'] - $m['start'] - $shift;
             }
         } while($x >= $config['width'] - 10); // while not fit in canvas
@@ -221,10 +221,10 @@ class KCAPTCHA{
                 if($sx < 0 || $sy < 0 || $sx >= $config['width'] - 1 || $sy >= $config['height'] - 1){
                     continue;
                 } else {
-                    $color    = imagecolorat($img, $sx, $sy) & 0xFF;
-                    $color_x  = imagecolorat($img, $sx + 1, $sy) & 0xFF;
-                    $color_y  = imagecolorat($img, $sx, $sy + 1) & 0xFF;
-                    $color_xy = imagecolorat($img, $sx + 1, $sy + 1) & 0xFF;
+                    $color    = imagecolorat($img, (int) $sx, (int) $sy) & 0xFF;
+                    $color_x  = imagecolorat($img, intval($sx + 1), (int) $sy) & 0xFF;
+                    $color_y  = imagecolorat($img, (int) $sx, intval($sy + 1)) & 0xFF;
+                    $color_xy = imagecolorat($img, intval($sx + 1), intval($sy + 1)) & 0xFF;
                 }
 
                 if($color == 255 && $color_x == 255 && $color_y == 255 && $color_xy == 255){
@@ -251,9 +251,9 @@ class KCAPTCHA{
                     $newcolor  = $newcolor/255;
                     $newcolor0 = 1 - $newcolor;
 
-                    $newred   = $newcolor0 * $foreground_color[0] + $newcolor * $background_color[0];
-                    $newgreen = $newcolor0 * $foreground_color[1] + $newcolor * $background_color[1];
-                    $newblue  = $newcolor0 * $foreground_color[2] + $newcolor * $background_color[2];
+                    $newred   = intval($newcolor0 * $foreground_color[0] + $newcolor * $background_color[0]);
+                    $newgreen = intval($newcolor0 * $foreground_color[1] + $newcolor * $background_color[1]);
+                    $newblue  = intval($newcolor0 * $foreground_color[2] + $newcolor * $background_color[2]);
                 }
 
                 imagesetpixel($img2, $x, $y, imagecolorallocate($img2, $newred, $newgreen, $newblue));
