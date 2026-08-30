@@ -92,6 +92,9 @@ Loader::load($_SERVER['DOCUMENT_ROOT'].'/core/original/utilities');
 Loader::load($_SERVER['DOCUMENT_ROOT'].'/core/expansion/utilities');
 require_once($_SERVER['DOCUMENT_ROOT'].'/core/original/VariablesContainer.php');
 
+// API
+Loader::load($_SERVER['DOCUMENT_ROOT'].'/core/original/api');
+
 // Классы визуализатора;
 require_once($_SERVER['DOCUMENT_ROOT'].'/core/expansion/fabrics/PageThemes.php');
 Loader::load($_SERVER['DOCUMENT_ROOT'].'/core/original/fabrics');

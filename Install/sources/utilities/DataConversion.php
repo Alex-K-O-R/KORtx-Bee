@@ -25,4 +25,18 @@ class DataConversion {
     public static function TEXT_to_JSON($text){
         return ($text!==null)?addslashes(json_encode($text, JSON_PRETTY_PRINT)):'';
     }
+
+    public static function CHECK_IF_JSON($str): bool
+    {
+        if (is_numeric($str) || is_bool($str)) {
+            return true;
+        } else {
+            if (!is_string($str) || empty($str) || !in_array($str[0], ['{', '[', 'n'])) {
+                return false;
+            }
+
+            json_decode($str);
+            return (json_last_error() == JSON_ERROR_NONE);
+        }
+    }
 }

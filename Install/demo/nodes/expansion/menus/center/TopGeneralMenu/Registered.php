@@ -23,7 +23,7 @@ class Registered {
             $name, WebUIApplication::domain.Pages::getDynamic(Pages::user_list), ($App->Page()->getPageMask()==Pages::user_list) || ($App->Page()->getPageMask()==Pages::user_info)
         );
 
-/*        if($App->getUserInfo() && $App->getUserInfo()->getIsAdmin()){
+        if($App->getUserInfo() && $App->getUserInfo()->getIsAdmin()){
             $name = array('RU'=>'Панель управления', 'EN'=>'Control panel');
             $arr[] = new MenuRecModel(
                 $name, WebUIApplication::domain.Pages::getDynamic(Pages::system_setup)
@@ -38,7 +38,12 @@ class Registered {
             $arr[] = new MenuRecModel(
                 $name, WebUIApplication::domain.Pages::getDynamic(Pages::db_client), ($App->Page()->getPageMask()==Pages::db_client), null
             );
-        }*/
+        }
+
+        $name = array('RU'=>'Примеры API', 'EN'=>'API examples');
+        $arr[] = new MenuRecModel(
+            $name, WebUIApplication::domain.Pages::getDynamic(Pages::api_tests), $App->Page()->getPageMask()==Pages::api_tests
+        );
 
         $name = array('RU'=>'Главная', 'EN'=>'Main page');
         $arr[] = new MenuRecModel(

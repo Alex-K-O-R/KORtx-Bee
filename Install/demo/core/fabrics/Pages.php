@@ -24,4 +24,6 @@ class Pages extends PageFinder {
     const register = '/register/';
 
     const db_client = '/utility/dbclient/';
+
+    const api_tests = '/api/checks/';
 }

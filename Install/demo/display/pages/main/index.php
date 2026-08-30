@@ -37,18 +37,18 @@ $App = $this->Application();
                         <h2><?=$App->Translater(array('RU'=>'Краткая история развития KORtx Bee', 'EN'=>'Some sketchy history of KORtx Bee development'))?></h2>
                         <div class="scroll-y">
                             <div class="row">
-                                <h3><img src="/Install/demo/display/img/icons/date.png" />2026</h3>
+                                <h3><img src="/display/img/icons/date.png" />2026</h3>
                                 <div class="text-year">
-                                    <span class="location"><img src="/Install/demo/display/img/icons/map.png">
+                                    <span class="location"><img src="/display/img/icons/map.png">
                                         <?=$App->Translater(array('RU'=>'Кыргызстан, Бишкек', 'EN'=>'Bishkek, Kyrgyzstan'))?>
                                     </span><br>
-                                    <span class="event"><img src="/Install/demo/display/img/icons/head.png">
-                                        <?=$App->Translater(array('RU'=>'Реорганизовано размещение исходных кодов и пользовательских компонентов. Добавлены ноды как инструмент для описания часто используемых инфоблоков, повторяющихся на страницах сайта.'
-                                        , 'EN'=>'Reorganisation of placement for the source files and custom parts. Introduction of the nodes to describe widely spread infoblocks, repeating across the site.'))?>
+                                    <span class="event"><img src="/display/img/icons/head.png">
+                                        <?=$App->Translater(array('RU'=>'Реорганизовано размещение исходных кодов и пользовательских компонентов. Сделан базовый класс API и примеры работы. Добавлены ноды как инструмент для описания часто используемых инфоблоков, повторяющихся на страницах сайта.'
+                                        , 'EN'=>'Reorganisation of placement for the source files and custom parts. API base class implemented with the examples. Introduction of the nodes to describe widely spread infoblocks, repeating across the site.'))?>
                                     </span>
                                 </div>
                                 <div class="item__img img-year">
-                                    <img src="/Install/demo/display/img/history/26/7.jpg" />
+                                    <img src="/display/img/history/26/7.jpg" />
                                 </div>
                             </div>
                             <div class="row divider">
@@ -59,12 +59,12 @@ $App = $this->Application();
 
 
                             <div class="row">
-                                <h3><img src="/Install/demo/display/img/icons/date.png" />2022</h3>
+                                <h3><img src="/display/img/icons/date.png" />2022</h3>
                                 <div class="text-year">
-                                    <span class="location"><img src="/Install/demo/display/img/icons/map.png">
+                                    <span class="location"><img src="/display/img/icons/map.png">
                                         <?=$App->Translater(array('RU'=>'Россия, Калининград', 'EN'=>'Kaliningrad, Russia'))?>
                                     </span><br>
-                                    <span class="event"><img src="/Install/demo/display/img/icons/head.png">
+                                    <span class="event"><img src="/display/img/icons/head.png">
                                         <?=$App->Translater(array('RU'=>'Cоздание установщика и наглядного микросайта для технической демонстрации возможностей фреймворка KORtx Bee.
                                                                         Публикация.'
                                                                  , 'EN'=>'Make of an installer and a representative microsite for the technical demonstration of KORtx Bee framework capabilities.
@@ -73,7 +73,7 @@ $App = $this->Application();
                                     </span>
                                 </div>
                                 <div class="item__img img-year">
-                                    <img src="/Install/demo/display/img/history/22/6.jpg" />
+                                    <img src="/display/img/history/22/6.jpg" />
                                 </div>
                             </div>
                             <div class="row divider">
@@ -84,12 +84,12 @@ $App = $this->Application();
 
 
                             <div class="row">
-                                <h3><img src="/Install/demo/display/img/icons/date.png" />2021</h3>
+                                <h3><img src="/display/img/icons/date.png" />2021</h3>
                                 <div class="text-year">
-                                    <span class="location"><img src="/Install/demo/display/img/icons/map.png">
+                                    <span class="location"><img src="/display/img/icons/map.png">
                                         <?=$App->Translater(array('RU'=>'Россия, Сочи', 'EN'=>'Sochi, Russia'))?>
                                     </span><br>
-                                    <span class="event"><img src="/Install/demo/display/img/icons/head.png">
+                                    <span class="event"><img src="/display/img/icons/head.png">
                                         <?=$App->Translater(array('RU'=>'Отсоединение и оформление некоторой базовой части существующих решений в проект KORtx Bee.
                                                                         Создание описания фреймворка с целью дальнейшей публикации.'
                                                                     , 'EN'=>'Extraction and arrangement for some basic part of the framework\'s existing solutions in the global project KORtx Bee.
@@ -97,7 +97,7 @@ $App = $this->Application();
                                     </span>
                                 </div>
                                 <div class="item__img img-year">
-                                    <img src="/Install/demo/display/img/history/21/5.jpg" />
+                                    <img src="/display/img/history/21/5.jpg" />
                                 </div>
                             </div>
                             <div class="row divider">
@@ -108,12 +108,12 @@ $App = $this->Application();
 
 
                             <div class="row">
-                                <h3><img src="/Install/demo/display/img/icons/date.png" />2018</h3>
+                                <h3><img src="/display/img/icons/date.png" />2018</h3>
                                 <div class="text-year">
-                                    <span class="location"><img src="/Install/demo/display/img/icons/map.png">
+                                    <span class="location"><img src="/display/img/icons/map.png">
                                         <?=$App->Translater(array('RU'=>'Абхазия, озеро Рица', 'EN'=>'Lake Ritsa, Abkhazia'))?>
                                     </span><br>
-                                    <span class="event"><img src="/Install/demo/display/img/icons/head.png">
+                                    <span class="event"><img src="/display/img/icons/head.png">
                                         <?=$App->Translater(array('RU'=>'Первый опыт реализации масштабного проекта на базе собственного фреймворка (примерно 100 видов, около 20 разных моделей-описателей,
                                                                         разнообразие связей, поддержка нескольких языков, интеграция с аналитикой, разнообразный внутренний функционал от файлового менеджера
                                                                         до рассылки и чатов, API), попытка уйти от неродившегося и потерявшего актуальность долгостроя на Symfony 3. Проект реализован,
@@ -126,7 +126,7 @@ $App = $this->Application();
                                     </span>
                                 </div>
                                 <div class="item__img img-year">
-                                    <img src="/Install/demo/display/img/history/18/4.jpg" />
+                                    <img src="/display/img/history/18/4.jpg" />
                                 </div>
                             </div>
                             <div class="row divider">
@@ -137,12 +137,12 @@ $App = $this->Application();
 
 
                             <div class="row">
-                                <h3><img src="/Install/demo/display/img/icons/date.png" />2015</h3>
+                                <h3><img src="/display/img/icons/date.png" />2015</h3>
                                 <div class="text-year">
-                                    <span class="location"><img src="/Install/demo/display/img/icons/map.png">
+                                    <span class="location"><img src="/display/img/icons/map.png">
                                         <?=$App->Translater(array('RU'=>'Россия, Плёс', 'EN'=>'Plyos, Russia'))?>
                                     </span><br>
-                                    <span class="event"><img src="/Install/demo/display/img/icons/head.png">
+                                    <span class="event"><img src="/display/img/icons/head.png">
                                         <?=$App->Translater(array('RU'=>'Прототип KORtx Bee использовался для реализации микросервиса для управления заявками с функциями отчётности.
                                                                         Вместе с тем был добавлен провайдер MySQL, изменён принцип описания моделей, реализовано логирование. Работало решение примерно 2 года.'
                                                                     , 'EN'=>'KORtx Bee prototype was used to implement a ticket management microservice with reporting features.
@@ -150,7 +150,7 @@ $App = $this->Application();
                                     </span>
                                 </div>
                                 <div class="item__img img-year">
-                                    <img src="/Install/demo/display/img/history/15/3.jpg" />
+                                    <img src="/display/img/history/15/3.jpg" />
                                 </div>
                             </div>
                             <div class="row divider">
@@ -161,12 +161,12 @@ $App = $this->Application();
 
 
                             <div class="row">
-                                <h3><img src="/Install/demo/display/img/icons/date.png" />2014</h3>
+                                <h3><img src="/display/img/icons/date.png" />2014</h3>
                                 <div class="text-year">
-                                    <span class="location"><img src="/Install/demo/display/img/icons/map.png">
+                                    <span class="location"><img src="/display/img/icons/map.png">
                                         <?=$App->Translater(array('RU'=>'Россия, Гороховец', 'EN'=>'Gorokhovets, Russia'))?>
                                     </span><br>
-                                    <span class="event"><img src="/Install/demo/display/img/icons/head.png">
+                                    <span class="event"><img src="/display/img/icons/head.png">
                                         <?=$App->Translater(array('RU'=>'Первая структурная наработка, реализующая службу отслеживания источников телефонных звонков. Сделано описание утилитных методов,
                                                                     использующихся в ядре, провайдер PostgreSQL, механизмы отображения. По сути, первый proof of concept. Проработал около полугода
                                                                     для двух маленьких местных турфирм, но не заинтересовал пользователей.'
@@ -176,7 +176,7 @@ $App = $this->Application();
                                     </span>
                                 </div>
                                 <div class="item__img img-year">
-                                    <img src="/Install/demo/display/img/history/14/2.jpg" />
+                                    <img src="/display/img/history/14/2.jpg" />
                                 </div>
                             </div>
                             <div class="row divider">
@@ -187,12 +187,12 @@ $App = $this->Application();
 
 
                             <div class="row">
-                                <h3><img src="/Install/demo/display/img/icons/date.png" />2013</h3>
+                                <h3><img src="/display/img/icons/date.png" />2013</h3>
                                 <div class="text-year">
-                                    <span class="location"><img src="/Install/demo/display/img/icons/map.png">
+                                    <span class="location"><img src="/display/img/icons/map.png">
                                         <?=$App->Translater(array('RU'=>'Россия, Москва', 'EN'=>'Moscow, Russia'))?>
                                     </span><br>
-                                    <span class="event"><img src="/Install/demo/display/img/icons/head.png">
+                                    <span class="event"><img src="/display/img/icons/head.png">
                                         <?=$App->Translater(array('RU'=>'Возникла идея о создании Фреймворка, на котором будет удобно писать сайты без необходимости перелопачивания тонн текста статей,
                                                                     прохождения спец. курсов "погружения в...", с интуитивно понятной структурой и функционалом. Созданы наброски движка.'
                                                                 , 'EN'=>'The idea come and stayed to make a Framework that would be so easy to use in development,
@@ -202,7 +202,7 @@ $App = $this->Application();
                                     </span>
                                 </div>
                                 <div class="item__img img-year">
-                                    <img src="/Install/demo/display/img/history/13/1.jpg" />
+                                    <img src="/display/img/history/13/1.jpg" />
                                 </div>
                             </div>
 

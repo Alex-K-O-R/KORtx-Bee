@@ -22,6 +22,11 @@ class Common {
             $name, WebUIApplication::domain.Pages::getDynamic(Pages::user_list), ($App->Page()->getPageMask()==Pages::user_list) || ($App->Page()->getPageMask()==Pages::user_info)
         );
 
+        $name = array('RU'=>'Примеры API', 'EN'=>'API examples');
+        $arr[] = new MenuRecModel(
+            $name, WebUIApplication::domain.Pages::getDynamic(Pages::api_tests), $App->Page()->getPageMask()==Pages::api_tests
+        );
+
         $name = array('RU'=>'Личный кабинет', 'EN'=>'Personal block');
         $arr[] = new MenuRecModel(
             $name, WebUIApplication::domain.Pages::getDynamic(Pages::login), ($App->Page()->getPageMask()==Pages::login)

@@ -103,4 +103,17 @@ class Arrays {
 
         return $result;
     }
+
+    /**
+     * @param array $array
+     * @param string $prefix
+     * @return array|false
+     */
+    public static function substrReplaceAndCombinePrefix(array $array, string $prefix = 'prefix')
+    {
+        return array_combine(
+            substr_replace(array_keys($array), $prefix, 0, 0),
+            $array
+        );
+    }
 }

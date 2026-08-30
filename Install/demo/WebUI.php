@@ -62,9 +62,13 @@ class WebUIApplication extends Application {
 
             case Pages::about:
                 $this->Profiler->Start();
-                $this->Page()->Properties()->setProps(
-                    $this->Translater(array('RU'=>'Информация о KORtx Bee', 'EN'=>'About KORtx Bee'))
-                );
+
+                if (in_array($this->getGlobalFilter()->getPortalLanguageInfo()->getAcronym(), ['RU', 'EN'])) {
+                    $this->Page()->Properties()->setProps(
+                        $this->Translater(array('RU' => 'Информация о KORtx Bee', 'EN' => 'About KORtx Bee'))
+                    );
+                }
+
                 $this->Page()->UseTheme($this->ThemeSelector())->Display('/about/index.php');
                 $this->Profiler->Stop();
                 break;
@@ -432,9 +436,77 @@ class WebUIApplication extends Application {
                 $this->Page()->Properties()->addVar('users', $Users);
                 $this->Page()->Properties()->addVar('totals', $UserCount);
 
+                $this->Page()->Properties()->setProps(array('RU'=>'Управление пользователями', 'EN'=>'Users control'));
+
                 $this->Page()->UseTheme($this->ThemeSelector())->Display('/admin_panel/user_control/index.php');
                 $this->Profiler->Stop();
                 break;
+
+
+            case Pages::api_tests:
+                $catsApi = new api\CataasCom\CatApi(
+                    new \app\api\inner\HttpClient()
+                );
+
+                $res = $catsApi->doRequest(
+                    \app\api\CataasCom\Urls::GET_CAT_GIF,
+                    new \app\api\CataasCom\GetCatGif()
+                );
+
+                $this->Page()->Properties()->addVar('api1_name', $catsApi::getRemoteAPIDomain());
+                $this->Page()->Properties()->addVar('api1_error', $catsApi->getLastError());
+                $this->Page()->Properties()->addVar('api1_result', 'data:image/png;base64,'. base64_encode($res));
+
+                $dummyJApi = new \app\api\DummyJson\DummyJson(
+                    (new \app\api\inner\HttpClient())
+                );
+
+                $res = $dummyJApi->doRequest(
+                    \app\api\DummyJson\Urls::GET_USERS_LIST,
+                    new \app\api\DummyJson\GetFirstUserInfo()
+                );
+
+                $this->Page()->Properties()->addVar('api2_name', $dummyJApi::getRemoteAPIDomain());
+
+                if ($dummyJApi->getLastError()) {
+                    $this->Page()->Properties()->addVar('api2_error', $dummyJApi->getLastError());
+                } else {
+                    if (!empty($res['id'])) {
+                        $this->Page()->Properties()->addVar('api2_result_username', $res['username']);
+                        $this->Page()->Properties()->addVar('api2_result_email', $res['email']);
+                    }
+                }
+
+                $res = $dummyJApi->doRequest(
+                    \app\api\DummyJson\Urls::LOGIN_USER,
+                    new \app\api\DummyJson\TryBasicUserAuth($res['username'], $res['password'])
+                );
+
+                if ($dummyJApi->getLastError()) {
+                    $this->Page()->Properties()->addVar('api2_error', $dummyJApi->getLastError());
+                } else {
+                    if (!empty($res['id'])) {
+                        $this->Page()->Properties()->addVar('api2_result_accessToken', $res['accessToken']);
+                        $this->Page()->Properties()->addVar('api2_result_refreshToken', $res['refreshToken']);
+                    }
+                }
+
+                $res = $dummyJApi->doRequest(
+                    \app\api\DummyJson\Urls::USER_TOKEN_REFRESH,
+                    new \app\api\DummyJson\RefreshTokens($res['refreshToken'])
+                );
+
+                if ($dummyJApi->getLastError()) {
+                    $this->Page()->Properties()->addVar('api2_error', $dummyJApi->getLastError());
+                } else {
+                    if (!empty($res['refreshToken'])) {
+                        $this->Page()->Properties()->addVar('api2_result_accessToken_new', $res['accessToken']);
+                        $this->Page()->Properties()->addVar('api2_result_refreshToken_new', $res['refreshToken']);
+                    }
+                }
+                $this->Page()->UseTheme($this->ThemeSelector())->Display('/api/index.php');
+                break;
+
 
 
             case Pages::site_settings:
