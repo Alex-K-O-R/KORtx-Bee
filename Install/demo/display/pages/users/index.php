@@ -59,7 +59,7 @@ $pgMax = intval($this->Properties()->getVar('page_volume'));
                     <button type="submit" class="button-2 w-button">
                         <?=$App->Translater(array('RU'=>'Поиск', 'EN'=>'Search'))?>
                     </button>
-                    <img src="/Install/demo/display/img/icons/5bca43ae34d6c752974e02e0_lens.png" alt="" class="image-12" />
+                    <img src="/display/img/icons/5bca43ae34d6c752974e02e0_lens.png" alt="" class="image-12" />
                 </div>
             </div>
         </form>
@@ -96,9 +96,9 @@ $pgMax = intval($this->Properties()->getVar('page_volume'));
                                         <div class="fav-icon small" data-uid="<?=$usr->getUserId()?>" title="<?=$title?>">
                                             <?
                                             if ($is_favored) {?>
-                                            <img src="/Install/demo/display/img/icons/fav_icon_on.png">
+                                            <img src="/display/img/icons/fav_icon_on.png">
                                             <?} else {?>
-                                            <img src="/Install/demo/display/img/icons/fav_icon_off.png">
+                                            <img src="/display/img/icons/fav_icon_off.png">
                                             <?}?>
                                         </div>
                                     <?}?>
@@ -107,7 +107,7 @@ $pgMax = intval($this->Properties()->getVar('page_volume'));
                             <div class="col-sm-6">
                                 <div class="group-span">
                                     <span>
-                                        <img src="/Install/demo/display/img/icons/date.png">
+                                        <img src="/display/img/icons/date.png">
                                         <?=$App->Translater(array('RU'=>'Дата регистрации', 'EN'=>'Registration'))?>:
                                         <?=$usr->getAddDate($App->getGlobalFilter()->getPortalLanguageInfo()->getPhpDateMask())?>
                                         <?
@@ -121,7 +121,7 @@ $pgMax = intval($this->Properties()->getVar('page_volume'));
                                     <?
                                     if($usr->getDGeneralInfo()) {
                                     ?>
-                                    <span><img style="margin-right: 9px;" src="/Install/demo/display/img/icons/head.png">
+                                    <span><img style="margin-right: 9px;" src="/display/img/icons/head.png">
                                         <?=$App->Translater(array('RU'=>'Кратко о себе', 'EN'=>'Few words about'))?>:
                                         <br/><?=$usr->getDGeneralInfo()?></span><br><br/>
                                     <span>

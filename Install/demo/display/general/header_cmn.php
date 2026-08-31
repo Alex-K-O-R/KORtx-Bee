@@ -22,7 +22,7 @@ $App = $this->Page()->Application();
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
-    <link rel="icon" href="/Install/demo/display/img/brand/favicon.ico">
+    <link rel="icon" href="/display/img/brand/favicon.ico">
 
     <?=$this->getCss()?>
     <?=$this->getJs()?>
@@ -32,7 +32,7 @@ $App = $this->Page()->Application();
     <div class="div-block-21">
         <div class="header">
             <div class="logo">
-                <img src="/Install/demo/display/img/brand/logo.png" alt="Logo" />
+                <img src="/display/img/brand/logo.png" alt="Logo" />
                 <a href="<?=Pages::main?>">
                 <div>
                     <span>T-demo.Website</span>
@@ -40,7 +40,7 @@ $App = $this->Page()->Application();
                 </a>
             </div>
             <div class="login">
-                <img src="/Install/demo/display/img/icons/login.png"/>
+                <img src="/display/img/icons/login.png"/>
                 <span><a href="<?=Pages::login?>"><?=$App->Translater(array('RU'=>'Вход', 'EN'=>'Login'))?></a></span>
             </div>
         </div>

@@ -124,7 +124,7 @@ $captcha =  $this->Properties()->getVar('captcha');
                 <div class="frm_center">
                     <input class="text-field-6 w-input pass" type="password" name="verify_password" placeholder="<?=$App->Translater(array('RU'=>'Повторите пароль', 'EN'=>'Repeat password'))?>">
                     <div class="text-field-5 w-input">
-                        <img style="width:20px;height:20px" src="/Install/demo/display/img/icons/refresh.png">
+                        <img style="width:20px;height:20px" src="/display/img/icons/refresh.png">
                     </div>
                 </div>
 

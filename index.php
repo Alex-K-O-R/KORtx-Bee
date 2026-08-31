@@ -11,13 +11,8 @@ if(isset($_GET)&&isset($_GET[$showErrorsAndWarningsKey])||isset($_SERVER['HTTP_R
     ini_set('display_warnings', 0);
     ini_set('display_notices', 0);
 }
-/*
-if(isset($_GET['a'])||isset($_GET['username'])){
-    include_once($_SERVER['DOCUMENT_ROOT'].'/Install/utilities/dbclient/adminer.php');
-    exit;
-}
-*/
-if(!is_file($_SERVER['DOCUMENT_ROOT'].'/Install/Done.txt')){
+
+if(!is_file($_SERVER['DOCUMENT_ROOT'].'/Install/Done.txt') && is_readable($_SERVER['DOCUMENT_ROOT'].'/Install/index.php')){
     include_once($_SERVER['DOCUMENT_ROOT'].'/Install/index.php');
 } else {
     //if (($_SERVER['REQUEST_URI']==='/') and (($_SERVER['REMOTE_ADDR']==='84.53.246.198') or (isset($_SESSION['is'])) and ($_SESSION['is']=='first_lookup'))) {

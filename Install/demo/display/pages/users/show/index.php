@@ -32,9 +32,9 @@ $App = $this->Application();
                 <div class="fav-icon big" data-uid="<?=$User->getUserId()?>" title="<?=$title?>">
                     <?
                     if ($is_favored) {?>
-                        <img src="/Install/demo/display/img/icons/fav_icon_on.png">
+                        <img src="/display/img/icons/fav_icon_on.png">
                     <?} else {?>
-                        <img src="/Install/demo/display/img/icons/fav_icon_off.png">
+                        <img src="/display/img/icons/fav_icon_off.png">
                     <?}?>
                 </div>
             <?}?>
@@ -50,7 +50,7 @@ $App = $this->Application();
         <div class="row bgwhite">
             <div class="col-sm-6 df">
                 <div class="group-span">
-                        <span><img style="margin-right: 9px;" src="/Install/demo/display/img/icons/head.png">
+                        <span><img style="margin-right: 9px;" src="/display/img/icons/head.png">
                             <?=$App->Translater(array('RU'=>'О себе', 'EN'=>'About'))?>:
                         </span>
                         <span>
@@ -67,7 +67,7 @@ $App = $this->Application();
             <div class="col-sm-6">
                 <div class="group-span">
                         <span>
-                            <img src="/Install/demo/display/img/icons/date.png">
+                            <img src="/display/img/icons/date.png">
                             <?=$App->Translater(array('RU'=>'Дата регистрации', 'EN'=>'Registration'))?>:<br/>
                             <?=$User->getAddDate($App->getGlobalFilter()->getPortalLanguageInfo()->getPhpDateMask())?>
                             (<?=$App->Translater(array('RU'=>'последнее посещение', 'EN'=>'last visit'))?>:

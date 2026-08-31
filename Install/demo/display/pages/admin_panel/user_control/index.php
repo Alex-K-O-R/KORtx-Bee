@@ -22,6 +22,13 @@ $Totals = $this->Properties()->getVar('totals');
 $search = $this->Properties()->getVar('filter');
 ?>
 <div class="content-wrapper">
+    <div class="nav__tr">
+        <ul class="tab-menu breadcrumbs">
+            <li><a href="<?=Pages::system_setup?>" class="breadcrumbs-link"><?=$App->Translater(array('RU'=>'Панель управления', 'EN'=>'Control panel'))?></a></li>
+            <li><?=$this->Properties()->getH1()?></li>
+        </ul>
+    </div>
+    <br/>
     <div class="form-block w-form">
         <form class="form-2" action="<?=Pages::user_control?>" method="GET">
             <input type="hidden" name="<?=Application::searchIsRequiredCodeWord?>">

@@ -22,6 +22,22 @@ use app\Application;
         </div>
     </div>
     <div class="field">
+        <div class="label">
+            <u style="cursor: help; border-bottom: 1px dotted #000; text-decoration: none;" title="<?=Application::GlobalTransliter(
+                    array(
+                        'RU'=>'В случае отметки, директория ./Install будет безопасно удалена. При сохранении может мешать при работе в IDE.',
+                        'EN'=>'Once checked, ./Install directory will be safely deleted. Otherwise, may interfere with work in IDE.'
+                    ), $lang
+            )?>">
+                <?=Application::GlobalTransliter(array('RU'=>'Удалить установочные файлы', 'EN'=>'Delete installation files'), $lang)?>:
+            </u>
+        </div>
+        <div class="slideCheckbox red">
+            <input type="checkbox" id="delete_install" name="delete_install" checked="true" />
+            <label for="delete_install"></label>
+        </div>
+    </div>
+    <div class="field">
         <button type="submit" class="ui onexpo-form-btn registration-button">
             <?=Application::GlobalTransliter(array('RU'=>'Продолжить', 'EN'=>'Continue'), $lang)?>
         </button>

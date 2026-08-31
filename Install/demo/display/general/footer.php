@@ -15,7 +15,7 @@ $App = $this->Page()->Application();
                 <div class="left">
                     <div class="KORtx_logo">
                         <div class="Bee">
-                            <img src="/Install/display/img/KortX_Bee_logo.png" width="60" class="prize-img">
+                            <img src="/display/img/KortX_Bee_logo.png" width="60" class="prize-img">
                         </div>
                         <div class="text">
                             <b>KORtx&nbsp;Bee<i></i></b>
@@ -28,7 +28,7 @@ $App = $this->Page()->Application();
                     </div>
                 </div>
                 <div class="right" style="/*! width: 31vh; width: 45%;*/text-align: center;">
-                    <img src="/Install/demo/display/img/brand/logo.png" style="height: 5.5vh;">
+                    <img src="/display/img/brand/logo.png" style="height: 5.5vh;">
                     <div class="menu">
                         <div><a href="<?=Pages::about?>"><?=$App->Translater(array('RU'=>'О проекте', 'EN'=>'About'))?></a></div>
                         <div><a href="<?=Pages::main?>"><?=$App->Translater(array('RU'=>'Главная', 'EN'=>'Main page'))?></a></div>

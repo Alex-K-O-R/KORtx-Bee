@@ -42,9 +42,9 @@ $User = $this->Properties()->getVar('user');
                 <div class="content">
                     <div class="edit-button decline">
                         <? if ($this->Properties()->getState()==='data-saved') {?>
-                            <img src="/Install/demo/display/img/icons/back.gif">
+                            <img src="/display/img/icons/back.gif">
                         <? } else {?>
-                            <img src="/Install/demo/display/img/icons/cancel.png">
+                            <img src="/display/img/icons/cancel.png">
                         <? } ?>
                         <a href="<?=Pages::personal_cabinet?>">
                             <button type="button" class="ui button fluid save-btn">
@@ -57,7 +57,7 @@ $User = $this->Properties()->getVar('user');
                         </a>
                     </div>
                     <div class="edit-button save">
-                        <img src="/Install/demo/display/img/icons/accept.png">
+                        <img src="/display/img/icons/accept.png">
                         <button type="submit" class="ui button fluid save-btn"><?=$App->Translater(array('RU'=>'Сохранить', 'EN'=>'Save changes'))?></button>
                     </div>
 
@@ -136,9 +136,9 @@ $User = $this->Properties()->getVar('user');
     <br/><br/><br/>
                     <div class="edit-button decline">
                         <? if ($this->Properties()->getState()==='data-saved') {?>
-                            <img src="/Install/demo/display/img/icons/back.gif">
+                            <img src="/display/img/icons/back.gif">
                         <? } else {?>
-                            <img src="/Install/demo/display/img/icons/cancel.png">
+                            <img src="/display/img/icons/cancel.png">
                         <? } ?>
                         <a href="<?=Pages::personal_cabinet?>">
                             <button type="button" class="ui button fluid save-btn">
@@ -151,7 +151,7 @@ $User = $this->Properties()->getVar('user');
                         </a>
                     </div>
                     <div class="edit-button save">
-                        <img src="/Install/demo/display/img/icons/accept.png">
+                        <img src="/display/img/icons/accept.png">
                         <button type="submit" class="ui button fluid save-btn"><?=$App->Translater(array('RU'=>'Сохранить', 'EN'=>'Save changes'))?></button>
                     </div>
                 </div>

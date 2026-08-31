@@ -1,8 +1,12 @@
 <?php
 namespace app\dba;
+use Exception;
 use Image;
 use app\models\AccountMDL;
 use app\utilities\inner\MathEtc;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
+use SplFileInfo;
 
 class FileDBA {
     const UPLOAD_METHOD_Link = 'link';
@@ -276,4 +280,48 @@ class FileDBA {
         return $string;
     }
 
+    /**
+     * @param $source
+     * @param bool $removeOnlyChildren
+     * @throws Exception
+     */
+    public static function recursivelyRemoveDirectory($source, $removeOnlyChildren = true)
+    {
+        if (empty($source) || file_exists($source) === false) {
+            throw new Exception("File does not exist: '$source'");
+        }
+
+        if (is_file($source) || is_link($source)) {
+            if (false === unlink($source)) {
+                throw new Exception("Cannot delete file '$source'");
+            }
+        }
+
+        $files = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator($source, RecursiveDirectoryIterator::SKIP_DOTS),
+            RecursiveIteratorIterator::CHILD_FIRST
+        );
+
+        foreach ($files as $fileInfo) {
+            /** @var SplFileInfo $fileInfo */
+            if ($fileInfo->isDir()) {
+                if (static::recursivelyRemoveDirectory($fileInfo->getRealPath()) === false) {
+                    throw new Exception("Failed to remove directory '{$fileInfo->getRealPath()}'");
+                }
+                if (false === rmdir($fileInfo->getRealPath())) {
+                    throw new Exception("Failed to remove empty directory '{$fileInfo->getRealPath()}'");
+                }
+            } else {
+                if (unlink($fileInfo->getRealPath()) === false) {
+                    throw new Exception("Failed to remove file '{$fileInfo->getRealPath()}'");
+                }
+            }
+        }
+
+        if ($removeOnlyChildren === false) {
+            if (false === rmdir($source)) {
+                throw new Exception("Cannot remove directory '$source'");
+            }
+        }
+    }
 }

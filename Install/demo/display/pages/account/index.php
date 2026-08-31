@@ -32,7 +32,7 @@ $cpcty = $this->Properties()->getVar('page_volume');
         <div class="one-tr personal">
             <div class="content">
                 <div class="edit-button">
-                    <img src="/Install/demo/display/img/icons/consoleButtonGlyph.png">
+                    <img src="/display/img/icons/consoleButtonGlyph.png">
                     <a href="<?=Pages::personal_edit?>"><button type="button"><?=$App->Translater(array('RU'=>'Редактировать личные данные', 'EN'=>'Edit personal data'))?></button></a>
                 </div>
 
@@ -125,14 +125,14 @@ $cpcty = $this->Properties()->getVar('page_volume');
                         <div class="col-sm-6">
                             <div class="group-span">
                                     <span>
-                                        <img src="/Install/demo/display/img/icons/date.png">
+                                        <img src="/display/img/icons/date.png">
                                         <?=$App->Translater(array('RU'=>'Дата регистрации', 'EN'=>'Registration'))?>:
                                         <?=$usr->getAddDate($App->getGlobalFilter()->getPortalLanguageInfo()->getPhpDateMask())?>
                                     </span><br><br>
                                 <?
                                 if($usr->getDGeneralInfo()) {
                                 ?>
-                                <span><img style="margin-right: 9px;" src="/Install/demo/display/img/icons/head.png">
+                                <span><img style="margin-right: 9px;" src="/display/img/icons/head.png">
                                     <?=$App->Translater(array('RU'=>'Кратко о себе', 'EN'=>'Few words about'))?>:
                                         <br/><?=$usr->getDGeneralInfo()?></span><br><br/>
                                     <span>

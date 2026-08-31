@@ -241,6 +241,10 @@ switch($step){
             FileDBA::createDirectoryWithRights($rootCrPath.'/models');
             FileDBA::copyRecursive($mdl_src, $rootCrPath.'/models');
 
+            $api_src = $InstallationSourcePath.'/sources/api';
+            FileDBA::createDirectoryWithRights($rootCrPath.'/api');
+            FileDBA::copyRecursive($api_src, $rootCrPath.'/api');
+
             $dem_cr_src = $InstallationSourcePath.'/demo/core';
             FileDBA::createDirectoryWithRights($usrCrPath);
 
@@ -295,6 +299,8 @@ switch($step){
         FileDBA::createDirectoryWithRights($display_path);
         FileDBA::copyRecursive($InstallationSourcePath.'/demo/display', $display_path);
 
+        copy($InstallationSourcePath.'/display/img/KortX_Bee_logo.png', $display_path.'/img/KortX_Bee_logo.png');
+
         $nodes_path = $_SERVER['DOCUMENT_ROOT'].'/nodes';
         FileDBA::createDirectoryWithRights($nodes_path);
         FileDBA::copyRecursive($InstallationSourcePath.'/demo/nodes', $nodes_path);
@@ -309,8 +315,13 @@ switch($step){
             , array('site_url' => $project_url)
             , true
         );
-//exit;
+
         copy($InstallationSourcePath.'/inc/Done.txt', $InstallationSourcePath.'/Done.txt');
+
+        if (CIS::l($_POST, 'delete_install', false)) {
+            FileDBA::recursivelyRemoveDirectory($InstallationSourcePath, false);
+        }
+
         $InstallationIsFinished = true;
         break;
 }

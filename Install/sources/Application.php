@@ -267,8 +267,6 @@ trait Core {
         $parsedUrl = parse_url($url);
         $path = CIE::l($parsedUrl, 'path');
 
-        $this->page = new Page($this, $path, $this->processUrl($path));
-
         if(Application::DEBUG_MODE){
             error_reporting(E_ALL);
         }
@@ -283,6 +281,9 @@ trait Core {
             $this->Profiler->Stop("STOP Cr. page (404): ".date('d-m-Y H:i:s'));
             exit();
         }
+
+        $this->page = new Page($this, $path, $this->processUrl($path));
+
         $this->Profiler->Stop("STOP Cr. page: ".date('d-m-Y H:i:s'));
 
         $this->preloadEnv($path,

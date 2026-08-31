@@ -416,7 +416,7 @@ label{display:block;margin-bottom:5px;font-weight:bold}
 .body {
     background-color: #fcfcfc;
     border-radius: 7vh;
-    padding: 16px 2px 24px 2px;
+    padding: 16px 0 24px 0;
 }
 
 
