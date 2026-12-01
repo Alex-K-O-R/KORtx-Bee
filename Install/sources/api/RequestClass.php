@@ -9,7 +9,7 @@ abstract class RequestClass
     protected $method;
 
     /**
-     * @var array
+     * @var mixed
      */
     protected $data = [];
 
@@ -47,11 +47,11 @@ abstract class RequestClass
     /**
      * RequestClass constructor.
      * @param string $method
-     * @param array $data
+     * @param mixed $data
      * @param array $specialHeaders
      * @param array $urlParams
      */
-    public function __construct(string $method, array $data = [], array $specialHeaders = [], array $urlParams = [])
+    public function __construct(string $method, mixed $data = null, array $specialHeaders = [], array $urlParams = [])
     {
         $this->method = mb_strtoupper($method);
         $this->data = $data;
@@ -63,7 +63,7 @@ abstract class RequestClass
     /**
      * @return array
      */
-    public function getDataRaw(): array
+    public function getDataRaw(): mixed
     {
         return $this->data;
     }

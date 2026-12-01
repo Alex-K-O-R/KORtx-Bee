@@ -37,7 +37,9 @@ class ThemeRuler {
      */
     public function getThemeByName($name){
         $i=0;
+
         foreach($this->themes as &$thm) if($thm->getName()==$name) {$this->selectedTheme=$i; return $thm;} else $i++;
+
         return null;
     }
 

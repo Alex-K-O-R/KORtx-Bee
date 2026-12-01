@@ -43,6 +43,10 @@ class Arrays {
         return $arr;
     }
 
+    /**
+     * @param mixed|[] $to_arr
+     * @return array<mixed>
+     */
     public static function varToArray($to_arr){
         return ($to_arr)?((!is_array($to_arr))?array($to_arr):$to_arr):array();
     }

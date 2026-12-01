@@ -118,7 +118,7 @@ class DBAccess extends DBAccessGeneric {
     }
 
 
-    final function query($sql, $fetch = null, Page $page = null) {
+    final function query($sql, $fetch = null, ?Page $page = null) {
         if (is_null($page)) {
             $pgResult = pg_query($sql);
         } else {
@@ -126,7 +126,7 @@ class DBAccess extends DBAccessGeneric {
         }
 
         if(Application::DEBUG_MODE && pg_last_error()){
-            Application::LogTxt("\r\n\r\n\r\n".date('d-m-Y H:i:s').": Ошибка SQL [".pg_last_error()."]:\r\n".is_null($page)?$sql:$this->wrapSQL($sql, $page), "my-sql-errors.log");
+            Application::LogTxt("\r\n\r\n\r\n".date('d-m-Y H:i:s').": Ошибка SQL [".pg_last_error()."]:\r\n".is_null($page)?$sql:$this->wrapSQL($sql, $page), "my-sql-errors");
         }
 
         if (!pg_last_error() && $pgResult){

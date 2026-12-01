@@ -105,6 +105,6 @@ require_once($_SERVER['DOCUMENT_ROOT'].'/core/original/AppFilter.php');
 require_once($_SERVER['DOCUMENT_ROOT'].'/core/original/Application.php');
 require_once($_SERVER['DOCUMENT_ROOT'].'/core/original/ModelProcessor.php');
 require_once($_SERVER['DOCUMENT_ROOT'].'/core/original/NodeManager.php');
-Loader::load($_SERVER['DOCUMENT_ROOT'].'/core/expansion/');
+Loader::load($_SERVER['DOCUMENT_ROOT'].'/core/expansion');
 require_once($_SERVER['DOCUMENT_ROOT'].'/WebUI.php');
 ?>

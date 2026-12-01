@@ -5,6 +5,12 @@ use app\nodes\Node;
 use app\nodes\NodeOptions;
 
 class LanguageMenu extends Node {
+
+    protected static function getVersion(): float
+    {
+        return 1.0;
+    }
+
     /**
      * @param LanguageMenuOptions $languages
      */
@@ -30,7 +36,7 @@ class LanguageMenu extends Node {
                     if($lang->getLangId()==$this->App->getGlobalFilter()->getPortalLanguageInfo()->getLangId()){continue;}
                     ?>
                     <li class="lang-selector__item" title="<?=$lang->getFullname()?>">
-                        <input type="hidden" class="abc" name="use-only-language" value="<?=$lang->getAcronym()?>"/>
+                        <input type="hidden" name="use-only-language" value="<?=$lang->getAcronym()?>"/>
                         <span class="lang-selector__link"><?=$lang->getAcronym()?></span>
                     </li>
                     <? } ?>

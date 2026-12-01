@@ -32,7 +32,7 @@ class FileDBA {
     }
 
     private static function GLOBAL_getResourceRelativePath($section, $root = null){
-        return (($root===null)?self::BASE_DIRECTORY():trim($root, '\/')).self::DIRECTORY_SEPARATOR.trim($section ?? '', '\/').self::DIRECTORY_SEPARATOR;
+        return (($root===null)?self::BASE_DIRECTORY():(trim($root, '\/'))).self::DIRECTORY_SEPARATOR.trim($section ?? '', '\/').self::DIRECTORY_SEPARATOR;
     }
 
 

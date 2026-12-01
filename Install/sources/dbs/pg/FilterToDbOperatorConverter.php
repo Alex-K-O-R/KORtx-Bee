@@ -12,7 +12,9 @@ class FilterToDbOperatorConverter {
             FilterModes::NOT_EQUALS,
             FilterModes::NOT_STARTS_WITH,
             FilterModes::NOT_CONTAINS,
-            FilterModes::BOUND
+            FilterModes::BOUND,
+            FilterModes::IS_NULL,
+            FilterModes::IS_NOT_NULL
         );
     }
 
@@ -42,6 +44,10 @@ class FilterToDbOperatorConverter {
                 return (!empty($value))?' '.$fieldname." < '$value'":"";
             case FilterModes::LESS_EQUAL :
                 return (!empty($value))?' '.$fieldname." <= '$value'":"";
+            case FilterModes::IS_NULL :
+                return ' '.$fieldname." IS NULL";
+            case FilterModes::IS_NOT_NULL :
+                return ' '.$fieldname." IS NOT NULL";
         }
         return '';
     }

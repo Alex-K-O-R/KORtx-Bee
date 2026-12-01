@@ -10,6 +10,8 @@ abstract class Node {
      */
     protected static $cache = [];
 
+    protected abstract static function getVersion(): float;
+
     /**
      * @var Application $App
      */
@@ -27,6 +29,16 @@ abstract class Node {
      */
     public static function Draw(Application $appContext, NodeOptions $parameters): void
     {
+        echo static::ToString($appContext, $parameters);
+    }
+
+    /**
+     * @param Application $appContext
+     * @param NodeOptions $parameters
+     * @return string
+     */
+    public static function ToString(Application $appContext, NodeOptions $parameters): string
+    {
         $cacheId = crc32(serialize($appContext)).($parameters ? crc32(serialize($parameters->getAllVars())) : '');
         if (!isset(static::$cache[$cacheId])) {
             $instance = new static($appContext);
@@ -35,6 +47,6 @@ abstract class Node {
             static::$cache[$cacheId] = ob_get_clean();
         }
 
-        echo static::$cache[$cacheId];
+        return static::$cache[$cacheId];
     }
 }

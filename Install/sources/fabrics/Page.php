@@ -57,9 +57,9 @@ class Page {
         return $this->urlProperties['mask'];
     }
 
-    public function getPageUrlParameters()
+    public function getPageUrlParameter(int $index)
     {
-        return $this->urlProperties['params'];
+        return CIS::l($this->urlProperties['params'], $index, null);
     }
 
 
@@ -130,6 +130,12 @@ class Page {
             }
         } else
             $this->Application->RedirectTo('/404');
+    }
+
+    public function Buffer($view): string {
+        ob_start();
+        $this->Display($view);
+        return ob_get_clean();
     }
 
     private function extractViewInfo($pageView){

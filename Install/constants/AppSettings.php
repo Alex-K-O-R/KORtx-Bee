@@ -10,6 +10,10 @@ interface ICoreSettings {
     const AUTH_NO_ACCESS = 1;
     const AUTH_NO_ACTIVATION = 2;
     const AUTH_BLOCKED = 3;
+    const AUTH_WRONG_CAPTCHA = 10;
+
+    const AUTH_LOGIN_MIN_LENGTH = 5;
+    const AUTH_PASSWORD_MIN_LENGTH = 8;
 
     const searchIsRequiredCodeWord = 'searchBy';
 
@@ -18,5 +22,6 @@ interface ICoreSettings {
     const DEBUG_MODE = 1;
 
     const LOG_DIRECTORY = '/illusions_of_eternity';
+    const LOG_FILENAME = 'debug';
 }
 ?>

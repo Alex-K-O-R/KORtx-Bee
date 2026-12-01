@@ -14,7 +14,9 @@ class FilterModes {
     const MORE_EQUAL = 'mE';//MoreEqual;
     const LESS = 'l';//Less;
     const LESS_EQUAL = 'lE';//LessEquall;
-    const BOUND = 'bD';//LessEquall;
+    const BOUND = 'bD';
+    const IS_NULL = 'iN';
+    const IS_NOT_NULL = 'nN';
 }
 
 class ConditionsJoinSQLType {

@@ -226,6 +226,9 @@ switch($step){
             $sql = file_get_contents($sqlPrep.'/kortx_last_seen.sql');
             $sql = str_replace('{prefix}', $project_keyword, $sql);
             $DBAccess->query($sql);
+            $sql = file_get_contents($sqlPrep.'/kortx_settings.sql');
+            $sql = str_replace('{prefix}', $project_keyword, $sql);
+            $DBAccess->query($sql);
             $sql = file_get_contents($sqlPrep.'/kortx_userinfo.sql');
             $sql = str_replace('{prefix}', $project_keyword, $sql);
             $DBAccess->query($sql);

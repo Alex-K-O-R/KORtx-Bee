@@ -491,10 +491,12 @@ class WebUIApplication extends Application {
                     }
                 }
 
-                $res = $dummyJApi->doRequest(
-                    \app\api\DummyJson\Urls::USER_TOKEN_REFRESH,
-                    new \app\api\DummyJson\RefreshTokens($res['refreshToken'])
-                );
+                if ($dummyJApi->getLastError()) {
+                    $res = $dummyJApi->doRequest(
+                        \app\api\DummyJson\Urls::USER_TOKEN_REFRESH,
+                        new \app\api\DummyJson\RefreshTokens($res['refreshToken'])
+                    );
+                }
 
                 if ($dummyJApi->getLastError()) {
                     $this->Page()->Properties()->addVar('api2_error', $dummyJApi->getLastError());

@@ -46,75 +46,95 @@ abstract class GeneralFilterableModel {
      */
     private function processLevel($get, $all_incomings)
     {
+        $sqlPart = '';
         $count=0;
         foreach($all_incomings as $i => $v) {
-            //if($count==0) $this->resultSQL .= ' AND (';
+/*            if (!is_string($i))
+                continue;*/
             if (is_array($v)) {
-                if($count>0)
+                $sqlPart = $this->processLevel($get, $v);
+
+                if (!empty($sqlPart)) {
+                    if ($count > 0) {
                     $this->resultSQL .= ' AND ';
-                $this->resultSQL .= ' (';
-                $this->processLevel($get, $v);
-                //if($count>0)
-                $this->resultSQL .= ') ';
+                    }
+                    $this->resultSQL .=  $sqlPart ? ' (' . $sqlPart . ') ' : '';
+                    $count++;
+                }
             } else {
                 /**
                  * @var ModelFilterDescription $v
                  */
-                if($count>0) $this->resultSQL .= ' OR ';
-
-
                 $values = array();
-                if(mb_stristr($v->getGETFieldName() ?? '',',') && $key = explode(',', $v->getGETFieldName())){
-                    foreach($key as $k){
+                if (mb_stristr($v->getGETFieldName() ?? '', ',') && $key = explode(',', $v->getGETFieldName())) {
+                    foreach ($key as $k) {
                         $k = trim($k);
+                        if (isset($get[$k])) {
+                            $this->filter[$k][] = CIS::l($get, $k, '');
+                        }
                         $values[] = CIS::l($get, $k, null);
-                        $this->filter[$k] = CIS::l($get, $k, '');
+                    }
+
+                    if (!empty($values)) {
+                        $this->filter[$v->getGETFieldName()] = $values;
                     }
                 } else {
                     $value = CIS::l($get, $v->getGETFieldName(), null);
 
-                    if($v->getGETFieldName() && !is_null($value)) {
-                        $this->filter[$v->getGETFieldName()] = $value;
-                        $values = [$value];
+                    if ($v->getGETFieldName() && !is_null($value)) {
+                        if (isset($get[$v->getGETFieldName()])) {
+                            $this->filter[$v->getGETFieldName()] = $value;
+                        }
+                        $values = $value;
                     }
                 }
 
-                if ($values && count($values) || $v->getFilterValue()) $this->processElement($values, $i, $v);
-                else $this->resultSQL .= ' 1=1 ';
-                /*TODO 0611: if($count==0) $this->resultSQL .= ' (';
-                if($count==count($values))$this->resultSQL .= ') ';*/
-                //$count++;
+                $subPart = $this->processElement($values, $i, $v);
+                if (!empty($subPart)) {
+                    if ($count > 0) $sqlPart .= ' OR ';
+
+                    $sqlPart .= $subPart;
+                    $count++;
+                }
             }
-            $count++;
         }
+
+        return $sqlPart;
     }
 
     /**
-     * @param $get
-     * @param ModelFilterDescription $element
+     * @param $val
      * @param $key
+     * @param $element
+     * @return string
      */
     private function processElement($val, $key, &$element)
     {
-        //$this->filterDescriptions[$element]->setFilterType($filterMode::CONTAINS); //TODO: Auto-selection depending on get with suffix
-        if(!$element->getFilterValue()) $element->setFilterValue(CIS::l($val, null, null)); //TODO: Возможно, следует ввести для фильтров суффиксы в принципе
+        $sqlPart = '';
 
-        /*        if($element->getIsSQLFieldDynamic()){
-                    $this->resultSQL .= FilterToDbOperatorConverter::SQLConditionStructureForInput(
-                        $element->getSQLFieldName(),
-                        $element->getFilterType(),//'OF',
-                        $element->getFilterValue(),
-                        //$this->lang_id
-                    );
-                    print_r($element); exit;
-                } else {*/
-        $this->resultSQL .= FilterConverter::SQLConditionStructureForInput(
-            $key,/*TODO 0611*/
-            $element->getFilterType(),//'OF'
-            ($this->DBA)?$this->DBA->escape_string($element->getFilterValue()):$element->getFilterValue(),
-            $element->getIsSQLFieldDynamic()?true:null
-        );
-        /*}*/
+        if ($element->getFilterValue() === 'null' || $element->getFilterValue() === 'NULL') {
+            $element->setFilterValue('');
+        }
+        if (is_null($element->getFilterValue()) && (isset($this->filter[$element->getGETFieldName()]) === false)) {
+            $sqlPart ='';
+        } else {
+            if (is_array($val)) {
+                foreach ($val as &$subV) {
+                    $subV = $this->DBA ? $this->DBA->escape_string($subV) : $subV;
+                }
+            } else {
+                $val = $this->DBA ? $this->DBA->escape_string($val) : $val;
+            }
+
+            $sqlPart = FilterConverter::SQLConditionStructureForInput(
+                $key,
+                $element->getFilterType(),
+                !empty($val) ? $val : $element->getFilterValue(),
+                $element->getIsSQLFieldDynamic() ? true : null
+            );
+        }
+
+        return $sqlPart;
     }
 
     public function getAllAvailableFieldsForFiltration(){

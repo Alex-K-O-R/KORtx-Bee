@@ -13,7 +13,7 @@ class UserDBA extends inners\UserDBA {
     /** Создаёт базовый SQL запрос для получения всей информации о пользователях системы
      * @return array|bool|null|object
      */
-    final function GLOBAL_getAllForAllSQL(){
+    final function GLOBAL_getAllForAllSQL(): string{
         return 'SELECT '.self::fields_from(
             'user_id, sec_id, is_blocked, selected_lang, resource_hash, d_general_info, d_additional_info, d_name
             , d_surname, d_job, avatar_path, is_admin',

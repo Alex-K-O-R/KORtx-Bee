@@ -7,11 +7,14 @@ use app\utilities\inner\Strings;
 
 abstract class API
 {
+    const DEBUG_MODE = false;
+
     const REQ_METHOD_POST = "POST";
     const REQ_METHOD_GET = "GET";
     const REQ_METHOD_DOWNLOAD = "DOWNLOAD";
     const REQ_METHOD_HEAD = "HEAD";
     const REQ_METHOD_PUT = "PUT";
+    const REQ_METHOD_DELETE = "DELETE";
 
     const API_RESPONSE_SUCCESSFUL_CODES = [200, 201];
 
@@ -133,7 +136,6 @@ abstract class API
         try {
             $finalUrl = $this->getFinalUrl($this->entryPointUrl, $path);
             $urlParams = $request->getUrlParams();
-            $urlParams += (Arrays::substrReplaceAndCombinePrefix($request->getDataRaw(), ':') ?: []);
             $finalUrl = strtr($finalUrl, $urlParams);
 
             if (empty($this->headers))
@@ -144,6 +146,7 @@ abstract class API
             $requestBeginTime = microtime(true);
 
             switch ($request->getMethod()) {
+                case self::REQ_METHOD_DELETE:
                 case self::REQ_METHOD_GET :
                 {
                     $resultRaw = $this->client->get($request, $finalUrl, $finalHeaders);
@@ -174,9 +177,11 @@ abstract class API
 
             $deltaTime = sprintf('%0.4f', microtime(true) - $requestBeginTime);
 
+            if (static::DEBUG_MODE) {
             static::writeLog("\r\n\r\n".date('d.m.Y H:i:s') . ", #{$request->getId()} {$request->getMethod()}-request to address {$finalUrl} with headers: \r\n".
                 var_export($this->headers, true)."; and content: \r\n".var_export($request->getData(), true)
             );
+            }
 
             if (!empty($this->client->getLastError())){
                 throw new \Exception("Error executing request [{$this->client->getLastErrorCode()}]: {$this->client->getLastError()} \r\n]");

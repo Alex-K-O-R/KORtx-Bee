@@ -15,7 +15,15 @@ class Theme {
      */
     private $Context;
 
-    function __construct($name, $header_file, $footer_file, $css_file, $js_file)
+    /**
+     * Theme constructor.
+     * @param $name
+     * @param ?string $header_file
+     * @param ?string $footer_file
+     * @param string|string[] $css_file
+     * @param string|string[] $js_file
+     */
+    function __construct(string $name, ?string $header_file, ?string $footer_file, $css_file, $js_file)
     {
         if (!$name) return null;
         $this->name = $name;
@@ -69,18 +77,22 @@ class Theme {
 
     public function getFooter()
     {
-        $path = PageResources::getFullPathToTemplates($this->footer);
-        if(is_readable($path))require_once($path);
+        if ($this->footer) {
+            $path = PageResources::getFullPathToTemplates($this->footer);
+            if(is_readable($path))require_once($path);
+        }
     }
 
 
     public function getHeader()
     {
-        /**
-         * @var $CSS
-         */
-        $path = PageResources::getFullPathToTemplates($this->header);
-        if(is_readable($path))require_once($path);
+        if ($this->header) {
+            /**
+             * @var $CSS
+             */
+            $path = PageResources::getFullPathToTemplates($this->header);
+            if(is_readable($path))require_once($path);
+        }
     }
 
     private function getScriptString($link, $scriptDirective = null): string

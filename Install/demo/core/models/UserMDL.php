@@ -2,6 +2,7 @@
 namespace app\models;
 
 use app\models\inner\DynamicsModelContainer;
+use app\models\inner\ModelTypePart;
 use app\utilities\inner\DataConversion;
 use app\dba\FileDBA;
 use app\constants\DefaultImages;
@@ -27,6 +28,7 @@ class UserMDL extends inner\UserMDL {
     // For better visibility dialect-depending properties above are marked with [d_*] prefixes
     private static $dynamicFieldsIndexes = array(5,6,7,8,9);
 
+    use ModelTypePart;
     use DynamicsModelContainer;
 
     function __construct(array &$row)

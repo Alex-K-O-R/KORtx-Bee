@@ -114,7 +114,7 @@ class DBAccess extends DBAccessGeneric {
 
 
 
-    final function query($sql, $fetch = null, Page $page = null) {
+    final function query($sql, $fetch = null, ?Page $page = null) {
         //([A-Za-zА-Яа-я0-9])+\.
         /**
         Не все русские плохие.
@@ -143,7 +143,7 @@ class DBAccess extends DBAccessGeneric {
             }
 
             if(Application::DEBUG_MODE && !in_array($this->conn_provider->get()->lastErrorCode(), $this->SQLITE_OK_CODES_ARR)){
-                Application::LogTxt("\r\n\r\n\r\n".date('d-m-Y H:i:s').": Ошибка SQL #(".$this->conn_provider->get()->lastErrorCode().") [".$this->conn_provider->get()->lastErrorMsg()."]:\r\n".(is_null($page)?$sql:$this->wrapSQL($sql, $page)), "my-sql-errors.log");
+                Application::LogTxt("\r\n\r\n\r\n".date('d-m-Y H:i:s').": Ошибка SQL #(".$this->conn_provider->get()->lastErrorCode().") [".$this->conn_provider->get()->lastErrorMsg()."]:\r\n".(is_null($page)?$sql:$this->wrapSQL($sql, $page)), "my-sql-errors");
             }
             if (is_bool($myResult)) {$Result = $myResult;} else {
                 if (in_array($this->conn_provider->get()->lastErrorCode(), $this->SQLITE_OK_CODES_ARR) && $myResult->numColumns()){
@@ -175,7 +175,7 @@ class DBAccess extends DBAccessGeneric {
         } else {
             $myResult = $this->query('SELECT COUNT(*) FROM ('.$sql.') sqlite_count_trick', 'row', $page);
             if(Application::DEBUG_MODE && !in_array($this->conn_provider->get()->lastErrorCode(), $this->SQLITE_OK_CODES_ARR)){
-                Application::LogTxt("\r\n\r\n\r\n".date('d-m-Y H:i:s').": Ошибка SQL #(".$this->conn_provider->get()->lastErrorCode().") [".$this->conn_provider->get()->lastErrorMsg()."]:\r\n".(is_null($page)?$sql:$this->wrapSQL($sql, $page)), "my-sql-errors.log");
+                Application::LogTxt("\r\n\r\n\r\n".date('d-m-Y H:i:s').": Ошибка SQL #(".$this->conn_provider->get()->lastErrorCode().") [".$this->conn_provider->get()->lastErrorMsg()."]:\r\n".(is_null($page)?$sql:$this->wrapSQL($sql, $page)), "my-sql-errors");
             }
             if (in_array($this->conn_provider->get()->lastErrorCode(), $this->SQLITE_OK_CODES_ARR)){
                 $Result = ($myResult && $myResult[0]) ? $myResult[0] : $this->conn_provider->get()->changes();

@@ -118,6 +118,22 @@ class HttpClient
         return $this;
     }
 
+
+    public function setInsecureSSLMode(): self
+    {
+        if (defined('CURLOPT_PROXY_SSL_VERIFYPEER') &&  defined('CURLOPT_PROXY_SSL_VERIFYHOST')) {
+            curl_setopt($this->curl, CURLOPT_PROXY_SSL_VERIFYPEER, false);
+            curl_setopt($this->curl, CURLOPT_PROXY_SSL_VERIFYHOST, 0);
+        }
+        curl_setopt($this->curl, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($this->curl, CURLOPT_SSL_VERIFYHOST, 0);
+        return $this;
+    }
+
+
+//PHP_AUTH_USER, PHP_AUTH_PW
+
+
     /**
      * @param int $httpVersion
      * @return $this
@@ -197,6 +213,10 @@ class HttpClient
     {
         $data = is_string($request->getData()) ? $request->getData() : http_build_query($request->getData(), '', '&', PHP_QUERY_RFC3986);
 
+        if ($request->getMethod() == API::REQ_METHOD_DELETE) {
+            curl_setopt($this->curl, CURLOPT_CUSTOMREQUEST, $request->getMethod());
+        }
+
         curl_setopt(
             $this->curl,
             CURLOPT_URL,
@@ -219,7 +239,11 @@ class HttpClient
      */
     public function post(RequestClass $request, string $url, array $requestHeaders)
     {
+        if ($request->getMethod() == API::REQ_METHOD_POST) {
         curl_setopt($this->curl, CURLOPT_POST, 1);
+        } else {
+            curl_setopt($this->curl, CURLOPT_CUSTOMREQUEST, $request->getMethod());
+        }
         curl_setopt($this->curl, CURLOPT_URL, $url);
 
         $this->buildPostQueryData($request);
@@ -305,7 +329,9 @@ class HttpClient
     private function executeRequest(array $requestHeaders)
     {
         if (!empty($requestHeaders)) {
-            curl_setopt($this->curl, CURLOPT_HTTPHEADER, $requestHeaders);
+            foreach ($requestHeaders as $k => &$v) { $v = is_int($k) ? $v : $k.': '.$v; }
+
+            curl_setopt($this->curl, CURLOPT_HTTPHEADER, array_values($requestHeaders));
         }
 
         $response = curl_exec($this->curl);

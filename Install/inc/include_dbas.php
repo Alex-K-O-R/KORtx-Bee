@@ -8,6 +8,8 @@ require_once($rootCrPath.'/dba/classes/SecurityDBA.php');
 require_once($rootCrPath.'/dba/classes/UserDBA.php');
 require_once($rootCrPath.'/models/inner/DynamicsModelContainer.php');
 require_once($rootCrPath.'/models/inner/SecurityMDL.php');
+require_once($rootCrPath.'/models/inner/SettingsMap.php');
+require_once($rootCrPath.'/models/inner/ModelTypePart.php');
 require_once($rootCrPath.'/models/UserMDL.php');
 require_once($rootCrPath.'/utilities/MathEtc.php');
 require_once($rootCrPath.'/utilities/DataConversion.php');

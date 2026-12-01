@@ -2,11 +2,13 @@
 namespace app\dba;
 
 use app\dba\constants\DBSettings;
+use app\dba\inners\DBConnProvider;
 use app\utilities\inner\Arrays;
 
 interface IModelDataProvider {
-    public function GLOBAL_getAllForAllSQL();
-    static function EntityCode($codeLength = 3);
+    public function GLOBAL_getAllForAllSQL(): string;
+    static function EntityCode($codeLength = 3): string;
+    static function PrimaryKeysNames(): array;
 }
 
 abstract class DBAccessGeneric {
@@ -19,7 +21,19 @@ abstract class DBAccessGeneric {
         $this->conn_provider = new DBSettings($useDefaultDb);
     }
 
-    public abstract function query($sql, $fetch = null, Page $page = null);
+    public function startTransaction(){
+        $this->conn_provider->get()->begin_transaction();
+    }
+
+    public function commitTransactionData(){
+        $this->conn_provider->get()->commit();
+    }
+
+    public function rollbackTransaction(){
+        $this->conn_provider->get()->rollback();
+    }
+
+    public abstract function query($sql, $fetch = null, ?Page $page = null);
 
     /** These monsters should be removed in time, when ... All SQLs will have much more in common, and RETURNINGs will become available anywhere. Like in PostgreSQL!!! Thumbs up, PG!
      * @param $base_sql

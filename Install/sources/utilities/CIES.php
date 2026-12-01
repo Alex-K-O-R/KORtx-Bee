@@ -37,19 +37,19 @@ namespace app\utilities\inner {
 
     // Класс используется для взаимодействия с чекбоксами HTML.
     class CIC {
-        public static function l($a, $ind = null){
-            if (!isset($a)) return false;
+        public static function l($a, $ind = null, $RIF = null){
+            if (!isset($a)) return ($RIF ?? false);
             if($ind === null) return true;
             else
-                if (!isset($a[$ind])) return false;
+                if (!isset($a[$ind])) return ($RIF ?? false);
                 else
-                    return (($a[$ind] !== '')?true:false);
+                    return (($a[$ind] !== '')?true:($RIF ?? false));
         }
     }
 
     class CICp {
         public static function l($a, $ind = null){
-            return (CIC::l($a, $ind))?true:false;
+            return (CIC::l($a, $ind, 0))?true:false;
         }
     }
 }

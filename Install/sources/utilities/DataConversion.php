@@ -12,7 +12,7 @@ class DataConversion {
     public static function DATETIME_formatting($date, $format = null){
         if($date=='0001-01-01 00:00:00 BC'){
             if(Application::DEBUG_MODE){
-                Application::LogTxt("\r\nTime error in page: ".$_SERVER['REQUEST_URI'], "my-errors.log");
+                Application::LogTxt("\r\nTime error in page: ".$_SERVER['REQUEST_URI'], "my-errors");
             }
             return null;
         }

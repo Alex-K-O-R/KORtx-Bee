@@ -93,7 +93,7 @@ class DBAccess extends DBAccessGeneric {
     }
 
 
-    final function query($sql, $fetch = null, Page $page = null) {
+    final function query($sql, $fetch = null, ?Page $page = null) {
         if (is_null($page)) {
             $myResult = mysqli_multi_query($this->conn_provider->get(), $sql);
         } else {
@@ -101,7 +101,7 @@ class DBAccess extends DBAccessGeneric {
         }
 
         if(Application::DEBUG_MODE && mysqli_error($this->conn_provider->get())){
-            Application::LogTxt("\r\n\r\n\r\n".date('d-m-Y H:i:s').": Ошибка SQL [".mysqli_error($this->conn_provider->get())."]:\r\n".is_null($page)?$sql:$this->wrapSQL($sql, $page), "my-sql-errors.log");
+            Application::LogTxt("\r\n\r\n\r\n".date('d-m-Y H:i:s').": Ошибка SQL [".mysqli_error($this->conn_provider->get())."]:\r\n".(is_null($page)?$sql:$this->wrapSQL($sql, $page)), "my-sql-errors");
         }
 
         $Result = null;
@@ -138,7 +138,13 @@ class DBAccess extends DBAccessGeneric {
                             $Result = mysqli_affected_rows($this->conn_provider->get());
                             break;
                         case 'asc':
-                            $Result = mysqli_fetch_assoc($myResult);
+                            $list = array();
+
+                            while ($row = mysqli_fetch_assoc($myResult)) {
+                                $list[] = $row;
+                            }
+
+                            $Result = $list;
                             break;
                     }
                 }

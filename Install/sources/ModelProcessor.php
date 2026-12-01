@@ -14,17 +14,22 @@ class ModelProcessor {
     private $foundLinks = array();
     private $mdls = array();
     private $mdls_connections = array();
+    private $isMultiRecord = false;
     public $SourceSQLResArr;
 
     public function __construct($ProcessModelName, array $SQLResArr){
         if((count($SQLResArr)===0) || $ProcessModelName==='' || $ProcessModelName == null) return null;
-
+        $this->isMultiRecord = Arrays::checkIfArrayIsMultidimensional($SQLResArr);
         // Доп. защита от левака <beg>
         //if(is_object($SQLResArr) || is_array($SQLResArr)&&CIS::l($SQLResArr, 0)&&is_object($SQLResArr[0])){return $SQLResArr;}
         // Доп. защита от левака <end>
 
-        $this->SourceSQLResArr = (Arrays::checkIfArrayIsMultidimensional($SQLResArr))?$SQLResArr:array($SQLResArr);
-        $this->process($ProcessModelName::getDynamicFieldsIndexes());
+        $this->SourceSQLResArr = $this->isMultiRecord ? $SQLResArr : array($SQLResArr);
+
+        if (method_exists($ProcessModelName, 'getDynamicFieldsIndexes')) {
+            $this->process($ProcessModelName::getDynamicFieldsIndexes());
+        }
+
         $tmp = array();
         foreach($this->SourceSQLResArr as &$z){
             array_push($tmp, new $ProcessModelName($z));

@@ -8,6 +8,7 @@ use app\dba\Page;
 use app\dba\constants\DBChanges;
 use app\dba\DBAccess;
 use app\dba\inners\LogDBA;
+use app\filters\models\GeneralFilterableModel;
 use app\models;
 use app\utilities\inner\Arrays;
 use app\utilities\inner\CIE;
@@ -15,13 +16,18 @@ use app\utilities\inner\CIS;
 
 class UserDBA extends SecurityDBA implements IModelDataProvider {
     const table = DBSettings::dbprfx.'_e_user_info';
-    static function EntityCode($codeLength = 3){return 'usr';}
+    static function EntityCode($codeLength = 3): string {return 'usr';}
+
+    static function PrimaryKeysNames(): array
+    {
+        return ['user_id'];
+    }
 
 
     /** Создаёт базовый SQL запрос для получения всей информации о пользователях системы
      * @return array|bool|null|object
      */
-    public function GLOBAL_getAllForAllSQL(){
+    public function GLOBAL_getAllForAllSQL(): string {
         return 'SELECT '.self::fields_from(
             'user_id, sec_id, is_blocked, selected_lang',
             self::table

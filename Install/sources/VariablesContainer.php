@@ -41,7 +41,7 @@ trait VariablesContainer
      */
     public function getVar($ind = null)
     {
-        return (CIS::l($ind))?CIS::l($this->vars, $ind, false):$this->vars;
+        return (CIS::l($ind))?CIS::l($this->vars, $ind, null):$this->vars;
     }
 
     /** Метод возвращает переменную, если переменная не массив, пакует её в массив длины 1

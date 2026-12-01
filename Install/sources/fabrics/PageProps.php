@@ -18,10 +18,12 @@ class PageProps {
     use VariablesContainer;
 
     public function setProps($h1, $title = null, $keywords = null, $description = null, $icon = null, $metric = null){
-        if (CIE::l($title)) $this->title = $title;
-        if (CIE::l($description)) $this->description = $description;
-        if (CIE::l($keywords)) $this->keywords = $keywords;
         if (CIE::l($h1)) $this->h1 = $h1;
+        $this->title = $title ?? $this->h1;
+
+        if (CIE::l($keywords)) $this->keywords = $keywords;
+        $this->description = $description ?? $this->keywords;
+
         if (CIE::l($icon)) $this->icon = $icon;
         if (CIE::l($metric)) $this->metric = $metric;
         return $this;

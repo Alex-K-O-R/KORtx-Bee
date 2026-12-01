@@ -9,6 +9,11 @@ class Warning extends Node  {
     /**
      * @param WarningOptions|null $nodeParametersContainer
      */
+    protected static function getVersion(): float
+    {
+        return 1.0;
+    }
+
     protected function Render(?NodeOptions $nodeParametersContainer = null): void
     {
         ?>

@@ -13,13 +13,18 @@ use app\utilities\inner\CIE;
 class SecurityDBA extends DBAccess implements IModelDataProvider {
     const activation_hash_formula = 'md5(login ||\'---\' || sec_id)';
     const table = DBSettings::dbprfx.'_security';
-    static function EntityCode($codeLength = 3){return 'sbo';}
+    static function EntityCode($codeLength = 3): string {return 'sbo';}
+
+    static function PrimaryKeysNames(): array
+    {
+        return ['sec_id'];
+    }
 
 
     /** Создаёт базовый SQL запрос для получения всей информации о пользователях системы
      * @return array|bool|null|object
      */
-    public function GLOBAL_getAllForAllSQL(){
+    public function GLOBAL_getAllForAllSQL(): string {
         return 'SELECT '.
             self::fields_from('sec_id, login, activated, add_date, last_login_date',
                 self::table).'

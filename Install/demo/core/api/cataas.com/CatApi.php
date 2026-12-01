@@ -27,7 +27,7 @@ class CatApi extends API
     protected function writeLog(string $line): void
     {
         if (!empty($this->getLastError()) || !in_array($this->getLastResponseStatusCode(), static::API_RESPONSE_SUCCESSFUL_CODES)) {
-            Application::LogTxt($line, 'cataasApi.log');
+            Application::LogTxt($line, 'cataasApi');
         }
     }
 

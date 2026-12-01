@@ -70,6 +70,9 @@ abstract class Application implements ICoreSettings {
     use LoadDbas;
     private $languageModel;
 
+    // TODO: now its stated in .htaccess, maybe move to ICore...
+    const LOGS_PROHIBITED_HTACCESS_EXTENSION = '.log';
+
     /**
      * @var LanguageMDL|LanguageMDL[]
      */
@@ -193,9 +196,6 @@ abstract class Application implements ICoreSettings {
     {
         if (!CIE::l($this->getGlobalFilter()) || !CIE::l($this->getGlobalFilter()->getPortalLanguageInfo())/*==null||1==1 TODO: проконтроллировать, что ошибка с пустым описателем языка не проявляется после изменения АппФильтра*/)
         {
-            /*TODO: remove logs on complete*/
-            if(Application::DEBUG_MODE)
-                self::__500Report("- и див обновился после start-> после session start с состояния ".print_r($_SESSION, true));
             $this->updateGlobalFilter();
         }
     }
@@ -270,30 +270,35 @@ trait Core {
         if(Application::DEBUG_MODE){
             error_reporting(E_ALL);
         }
-        register_shutdown_function(__CLASS__.'::__500Report');
+        register_shutdown_function(__CLASS__.'::__500Report', $this);
 
         if($path[mb_strlen($path)-1]!=='/' && /*mb_strrpos($path,'.')>mb_strrpos($path, '/')&&*/!is_readable($_SERVER['DOCUMENT_ROOT'].$path)){
             self::__404Header();
             self::__CloseConnectionHeader();
             if(Application::DEBUG_MODE){
-                Application::LogTxt("\r\n\r\n ".date('d-m-Y H:i:s').": 404 stop - NO FILE ".$_SERVER['DOCUMENT_ROOT'].$path, 'debug.log');
+                Application::LogTxt("\r\n\r\n ".date('d-m-Y H:i:s').": 404 stop - NO FILE ".$_SERVER['DOCUMENT_ROOT'].$path, static::LOG_FILENAME);
             }
             $this->Profiler->Stop("STOP Cr. page (404): ".date('d-m-Y H:i:s'));
             exit();
         }
 
-        $this->page = new Page($this, $path, $this->processUrl($path));
+        $this->initializePageObject($path);
 
         $this->Profiler->Stop("STOP Cr. page: ".date('d-m-Y H:i:s'));
 
         $this->preloadEnv($path,
             ($_SERVER['REQUEST_METHOD']==='GET')?((CIS::l($_GET)!=1)?CIS::l($_GET):null):null
             ,($_SERVER['REQUEST_METHOD']==='POST')?CIS::l($_POST):null, CIS::l($_FILES));
+
+        $this->Profiler->Start();
         $this->loadPage($path,
             ($_SERVER['REQUEST_METHOD']==='GET')?((CIS::l($_GET)!=1)?CIS::l($_GET):null):null
             ,($_SERVER['REQUEST_METHOD']==='POST')?CIS::l($_POST):null, CIS::l($_FILES));
     }
 
+    public function __destruct() {
+        $this->Profiler->Stop();
+    }
 
     /** Up to 10 variables from url.
      * @param $url
@@ -301,7 +306,7 @@ trait Core {
      * @return array
      */
     private static function extractParamsFromPageUrl($url, $mask){
-        $regEx = str_replace('*', '([ _\Q%20\Ea-zA-ZА-Яа-я0-9-]+)', '/^'.str_replace('/', '\/', $mask).'$/');
+        $regEx = str_replace('*', '([ _\Q%20\Ea-zA-ZА-Яа-я0-9-~+#=.]+)', '/^'.str_replace('/', '\/', $mask).'$/');
         $res = array_filter(explode(':', preg_filter($regEx, '$1:$2:$3:$4:$5:$6:$7:$8:$9:$10', $url) ?? ''));
         foreach($res as &$r){$r = urldecode($r);}
 
@@ -321,6 +326,7 @@ trait Core {
                 if (
                     (count($result['params']) == substr_count($mask, '*')) and (count($result['params'])>0)
                 ) return $result;
+                else $result = array('mask' => $url);
             } else {
                 return array(
                     'mask' => $mask
@@ -341,11 +347,22 @@ trait Core {
 
 
 
-    public static function __500Report($custom = null)
+    public static function __500Report(Application $context, $custom = null)
     {
+        $context = func_get_arg(0) ?? $context;
+
+        if (func_num_args() > 1) {
+            $error = func_get_arg(1);
+        } else {
         $error = error_get_last();
-        if ($custom || $error !== NULL && in_array($error['type'], array(E_ERROR, E_PARSE, E_CORE_ERROR, E_CORE_WARNING, E_COMPILE_ERROR, E_COMPILE_WARNING,E_RECOVERABLE_ERROR))) {
-            self::LogTxt("r\n\r\n".date('d-m-Y H:i:s').": Ошибка [".(($custom)?'user_generated':'debug')."]:\r\n".print_r($custom?$custom:$error, true), "debug.log");
+        }
+
+        if ($context) {
+            $context->Profiler->Stop('Failed with serious error!');
+        }
+
+        if ($custom || $error && in_array($error['type'], array(E_ERROR, E_PARSE, E_CORE_ERROR, E_CORE_WARNING, E_COMPILE_ERROR, E_COMPILE_WARNING,E_RECOVERABLE_ERROR))) {
+            self::LogTxt("r\n\r\n".date('d-m-Y H:i:s').": Ошибка [".(($custom)?'user_generated':'debug')."]:\r\n".print_r($custom?$custom:$error, true), static::LOG_FILENAME);
             //die;
         }
     }
@@ -363,7 +380,7 @@ trait Core {
     public static function LogTxt($string, $logFileName){
         $logDir = $_SERVER['DOCUMENT_ROOT'].Application::LOG_DIRECTORY;
         if(Application::DEBUG_MODE && !is_dir($logDir)) FileDBA::createDirectoryWithRights($logDir);
-        error_log($string, 3, $logDir.DIRECTORY_SEPARATOR.$logFileName);
+        error_log($string."\r\n\r\n", 3, $logDir.DIRECTORY_SEPARATOR.$logFileName.self::LOGS_PROHIBITED_HTACCESS_EXTENSION);
     }
 
     protected function getSessionDiv($name) {
@@ -408,5 +425,13 @@ trait Core {
     private $nodePaths = array();
     public function loadNodeByName() {
 
+    }
+
+    /**
+     * @param $path
+     */
+    protected function initializePageObject($path): void
+    {
+        $this->page = new Page($this, $path, $this->processUrl($path));
     }
 }

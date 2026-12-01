@@ -16,6 +16,11 @@ class TryBasicUserAuth extends BaseRequestClass
         );
     }
 
+    public function getData()
+    {
+        return json_encode(parent::getData());
+    }
+
     /**
      * @param mixed $result
      * @return []|null
